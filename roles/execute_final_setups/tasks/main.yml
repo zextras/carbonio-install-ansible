@@ -12,3 +12,4 @@
 - ansible.builtin.import_tasks: execute_carbonio_pending_setups.yml
   when: groups['all'] | length == 1
 - ansible.builtin.import_tasks: configure_videoserver.yml
+- ansible.builtin.import_tasks: configure_turnserver.yml

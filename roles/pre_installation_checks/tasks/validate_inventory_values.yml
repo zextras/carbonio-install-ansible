@@ -38,15 +38,28 @@
   tags:
     - check-inventory-values
 
-- name: Validate public_ip_address for video servers
+- name: Validate pubHostname for TURN servers
+  ansible.builtin.assert:
+    that:
+      - pubHostname is defined
+      - pubHostname is zxbot.sps_ansible_addons.fqdn_check
+    fail_msg: >-
+      Invalid syntax for 'pubHostname': '{{ pubHostname | default("UNDEFINED") }}'.
+      TURN servers must define a valid public FQDN.
+      Example: turn.example.com
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - check-inventory-values
+    
+- name: Validate public_ip_address for Video and TURN servers
   ansible.builtin.assert:
     that:
       - public_ip_address is defined
       - (public_ip_address | ansible.utils.ipaddr('address')) is truthy
     fail_msg: >-
       Invalid syntax for 'public_ip_address': '{{ public_ip_address | default("") }}'.
-      Video servers must define a valid IP address.
+      Video and TURN servers must define a valid IP address.
       Example: 192.0.2.10
-  when: inventory_hostname in (groups['videoServers'] | default([]))
+  when: inventory_hostname in groups['videoServers'] or inventory_hostname in groups['turnServers']
   tags:
     - check-inventory-values
