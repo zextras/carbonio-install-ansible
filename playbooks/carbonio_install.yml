@@ -22,6 +22,7 @@
   hosts: all
   order: inventory
   gather_facts: true
+  any_errors_fatal: true
   roles:
     - ../roles/pre_installation_checks
     - ../roles/prepare_carbonio_vms

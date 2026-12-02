@@ -28,6 +28,8 @@ It features an intelligent detection system that automatically adapts the instal
 - The playbook automatically configures the required Zextras repository on the target hosts if they are not already present. If repository have been manually configured, the playbook will use the existing configuration.
 - **Minimized Ubuntu installations are not supported as-is.** If a host is a minimized Ubuntu install, run `unminimize` on it before executing the playbook — the playbook detects this and fails with a descriptive message if it isn't done.
 - The netaddr Python module (installed automatically by Ansible on the control node — if you're running Ansible from a Python virtual environment, install it manually with pip install netaddr inside that venv). Used to validate inventory hostnames, domains, and IP addresses
+- The `turnServers` group must be present in the inventory, even if TURN Server is not required (in which case it can be left empty).
+- If TURN Server is required, at least one Video Server must be defined in the `videoServers` group. TURN Server must not be deployed on nodes hosting Carbonio Proxy.
 
 ## Installation
 
