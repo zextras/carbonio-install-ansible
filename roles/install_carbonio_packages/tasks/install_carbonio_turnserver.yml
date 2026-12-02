@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Zextras <https://www.zextras.com>
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+---
+- name: Install Carbonio TURN Server [Ubuntu]
+  become: true
+  ansible.builtin.apt: name={{ item }} state=present
+  with_items:
+    - "{{ turn_server_packages }}"
+  when:
+    - ansible_facts.os_family == "Debian"
+    - inventory_hostname in groups['turnServers']
+  tags:
+    - install-carbonio-turnserver
+
+- name: Install Carbonio TURN Server [RHEL]
+  become: true
+  ansible.builtin.yum: name={{ item }} state=present
+  with_items:
+    - "{{ turn_server_packages }}"
+  when:
+    - ansible_facts.os_family == "RedHat"
+    - inventory_hostname in groups['turnServers']
+  tags:
+    - install-carbonio-turnserver

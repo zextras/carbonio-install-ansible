@@ -30,6 +30,9 @@
 
 [previewServers]
 
+[turnServers]
+#not_proxy_hostname public_ip_address=x.y.z.t pubHostname=turn.example.com
+
 [videoServers]
 #hostname public_ip_address=x.y.z.t
 

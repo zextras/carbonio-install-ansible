@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Zextras <https://www.zextras.com>
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+---
+- name: Configure external IP address for TURN Server
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/carbonio/turn-server/turnserver.conf
+    regexp: '^\s*#?\s*external-ip\s*='
+    line: 'external-ip={{ public_ip_address }}'
+  notify: restart_turnserver
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - carbonio-turnserver-config
+
+- name: Configure public hostname for TURN Server
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/carbonio/turn-server-auth/config.properties
+    regexp: '^\s*#?\s*carbonio\.service\.hostname\s*='
+    line: 'carbonio.service.hostname={{ pubHostname }}'
+  notify: restart_turnserver_auth
+  when: inventory_hostname in groups['turnServers']
+  tags:
+    - carbonio-turnserver-config

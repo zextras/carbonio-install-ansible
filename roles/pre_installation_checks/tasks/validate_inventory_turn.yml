@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Zextras <https://www.zextras.com>
+#
+# SPDX-License-Identifier: GPL-3.0-only
+
+---
+- name: Check that the turnServers group is defined in the inventory
+  ansible.builtin.fail:
+    msg: >-
+      The inventory file must include the group [turnServers].
+      If TURN Server installation is not required, the group can be left empty.
+      Please update your inventory file and re-run the installation.
+  when: "'turnServers' not in groups"
+  tags:
+    - check-turnserver
+
+- name: Check that TURN Server and Proxy are not assigned to the same host
+  ansible.builtin.fail:
+    msg: >-
+      Carbonio TURN Server must not be installed on nodes hosting Carbonio Proxy.
+      Host {{ inventory_hostname }} is defined in both turnServers and proxyServers groups.
+      Please update your inventory file and re-run the installation.
+  when:
+    - inventory_hostname in groups['turnServers']
+    - inventory_hostname in groups['proxyServers']
+  tags:
+    - check-turnserver

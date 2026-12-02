@@ -22,3 +22,15 @@
       ansible.builtin.systemd_service:
         name: carbonio-avdb-updater.service
         state: restarted
+
+    - name: restart_turnserver
+      become: true
+      ansible.builtin.service:
+        name: carbonio-turn-server.service
+        state: restarted
+
+    - name: restart_turnserver_auth
+      become: true
+      ansible.builtin.service:
+        name: carbonio-turn-server-auth.service
+        state: restarted
