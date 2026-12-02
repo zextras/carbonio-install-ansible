@@ -13,6 +13,18 @@
   tags:
     - check-turnserver
 
+- name: Check that Video Server is configured when TURN Server is requested
+  ansible.builtin.fail:
+    msg: >-
+      Carbonio TURN Server requires at least one Carbonio Video Server
+      to be configured in the inventory.
+      Please update your inventory file and re-run the installation.
+  when:
+    - groups['turnServers'] | length > 0
+    - groups['videoServers'] | length == 0
+  tags:
+    - check-turnserver
+
 - name: Check that TURN Server and Proxy are not assigned to the same host
   ansible.builtin.fail:
     msg: >-
