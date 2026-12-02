@@ -153,6 +153,9 @@ srv5.example.com
 [previewServers]
 srv5.example.com
 
+[turnServers]
+#not_proxy_hostname public_ip_address=x.y.z.t pubHostname=turn.example.com
+
 [videoServers]
 srv3.example.com public_ip_address=8.9.10.11
 
@@ -221,6 +224,8 @@ srv1.example.com
 ############ Not supported in single-server mode ############
 [dbsConnectorServers]
 # must be empty
+
+[turnServers]
 
 [replicaDirectoryServers]
 
