@@ -12,6 +12,10 @@ All notable changes to this project will be documented in this file.
 * Added optional Carbonio TURN Server support, including inventory validation, Video Server dependency checks, package installation, and automatic configuration of the public IP address and hostname.
 
 
+### Bug Fixes
+* Removed the redundant execution of pending-setups after database bootstrap during Single Server installation, as the Message Dispatcher initialization dependency has been resolved.
+
+
 ### [26.9.0] (2026-10-15)
 
 
