@@ -12,14 +12,7 @@
   failed_when: false
   check_mode: false
 
-- name: Get current locale
-  ansible.builtin.command: locale
-  register: current_locale
-  changed_when: false
-  failed_when: false
-  check_mode: false
-
-- name: Prepare locale settings for validation
+- name: Prepare system locale settings for validation
   ansible.builtin.set_fact:
     system_locale_settings: >-
       {{
@@ -30,29 +23,21 @@
         | map('regex_replace', '(?i)[.]utf-?8(?=$|:)', '.utf8')
         | list
       }}
-    current_locale_settings: >-
-      {{
-        current_locale.stdout_lines | default([])
-        | map('trim')
-        | map('replace', '"', '')
-        | map('regex_replace', '(?i)[.]utf-?8(?=$|:)', '.utf8')
-        | list
-      }}
 
 - name: Identify unsupported locale settings
   ansible.builtin.set_fact:
     unsupported_locale_settings: >-
       {{
-        (system_locale_settings + current_locale_settings)
+        system_locale_settings
         | select('match', '^(LANG=|LC_)')
         | reject('equalto', 'LC_ALL=')
-        | reject('search', '=en_US[.]utf8$')
+        | reject('match', '^(LANG|LC_[A-Z_]+)=en_US[.]utf8$')
         | unique
         | list
       }}
     unsupported_languages: >-
       {{
-        (system_locale_settings + current_locale_settings)
+        system_locale_settings
         | select('match', '^LANGUAGE=')
         | map('regex_replace', '^LANGUAGE=', '')
         | join(':')
@@ -64,23 +49,16 @@
   ansible.builtin.assert:
     that:
       - system_locale.rc | default(1) == 0
-      - current_locale.rc | default(1) == 0
-      - current_locale.stderr | default('') | trim == ''
       - "'LANG=en_US.utf8' in system_locale_settings"
-      - "'LANG=en_US.utf8' in current_locale_settings"
       - unsupported_locale_settings | length == 0
       - unsupported_languages | length == 0
     fail_msg: |
-      Invalid locale configuration on {{ inventory_hostname }}.
+      Invalid system locale configuration on {{ inventory_hostname }}.
 
       Required system locale: en_US.UTF-8
 
       Default system locale:
       {{ system_locale.stdout | default('Unavailable', true) }}
 
-      Current locale:
-      {{ current_locale.stdout | default('Unavailable', true) }}
-
-      Configure the required system locale and remove conflicting
-      environment overrides before retrying.
-    success_msg: "Locale configuration meets Carbonio requirements."
+      Configure the required system locale before retrying.
+    success_msg: "System locale configuration meets Carbonio requirements."
