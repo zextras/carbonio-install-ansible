@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 * Removed the redundant execution of pending-setups after database bootstrap during Single Server installation, as the Message Dispatcher initialization dependency has been resolved.
 * Fixed Ubuntu repository detection.
 * Removed the temporary carbonio-avdb-updater startup workaround for multi-mailbox deployments, as it is no longer required.
+* Align legacy init.d service restart logic to ensure consistency across Carbonio Ansible collections.
 
 
 ### [26.9.0] (2026-10-15)
