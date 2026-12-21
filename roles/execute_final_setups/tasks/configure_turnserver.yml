@@ -9,6 +9,8 @@
     path: /etc/carbonio/turn-server/turnserver.conf
     regexp: '^\s*#?\s*external-ip\s*='
     line: 'external-ip={{ public_ip_address }}'
+    create: true
+    mode: "0644"
   notify: restart_turnserver
   when: inventory_hostname in groups['turnServers']
   tags:
