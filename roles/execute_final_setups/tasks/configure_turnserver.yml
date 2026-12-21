@@ -22,6 +22,8 @@
     path: /etc/carbonio/turn-server-auth/config.properties
     regexp: '^\s*#?\s*carbonio\.service\.hostname\s*='
     line: 'carbonio.service.hostname={{ pubHostname }}'
+    create: true
+    mode: "0644"
   notify: restart_turnserver_auth
   when: inventory_hostname in groups['turnServers']
   tags:
