@@ -21,8 +21,6 @@
   ansible.builtin.template:
     src: turn-server-auth-config.properties.j2
     dest: /etc/carbonio/turn-server-auth/config.properties
-    owner: root
-    group: root
     mode: "0644"
     force: false
   notify: restart_turnserver_auth
