@@ -52,6 +52,7 @@
   - name: Run Carbonio Bootstrap for newly installed components
     become: true
     ansible.builtin.command: /usr/bin/carbonio-bootstrap -c /dev/null
+    when: carbonio_additional_bootstrap_result is changed
     when:
       - glc is not search("localhost")
       - inventory_hostname not in groups['masterDirectoryServers']
