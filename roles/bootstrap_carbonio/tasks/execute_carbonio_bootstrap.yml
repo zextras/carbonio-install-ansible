@@ -48,3 +48,21 @@
       - inventory_hostname not in groups['masterDirectoryServers']
     tags:
       - execute-carbonio-bootstrap
+
+  - name: Run Carbonio Bootstrap for newly installed components
+    become: true
+    ansible.builtin.command: /usr/bin/carbonio-bootstrap -c /dev/null
+    register: carbonio_additional_bootstrap_result    
+    when:
+      - glc is not search("localhost")
+      - inventory_hostname not in groups['masterDirectoryServers']
+      - carbonio_bootstrap_required | default(false)
+    tags:
+      - execute-carbonio-bootstrap
+
+  - name: Reset additional Carbonio Bootstrap requirement
+    ansible.builtin.set_fact:
+      carbonio_bootstrap_required: false
+    when: carbonio_additional_bootstrap_result is changed
+    tags:
+      - execute-carbonio-bootstrap

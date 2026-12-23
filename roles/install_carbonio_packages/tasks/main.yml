@@ -24,5 +24,17 @@
 - ansible.builtin.import_tasks: install_carbonio_prometheus.yml
 - ansible.builtin.import_tasks: install_carbonio_message_broker.yml
 - ansible.builtin.import_tasks: install_carbonio_syslog.yml
-
+- name: Determine whether Carbonio Bootstrap is required
+  ansible.builtin.set_fact:
+    carbonio_bootstrap_required: >-
+      {{
+        (appserver_install_ubuntu | default({}) is changed)
+        or (appserver_install_rhel | default({}) is changed)
+        or (mta_install_ubuntu | default({}) is changed)
+        or (mta_install_rhel | default({}) is changed)
+        or (proxy_install_ubuntu | default({}) is changed)
+        or (proxy_install_rhel | default({}) is changed)
+        or (turnserver_install_ubuntu | default({}) is changed)
+        or (turnserver_install_rhel | default({}) is changed)
+      }}
   
